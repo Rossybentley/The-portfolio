@@ -1,111 +1,308 @@
-.about-grid {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 24px;
-  align-items: start;
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about-section {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
 }
 
-.about-sidebar {
-  padding: 32px;
-  text-align: center;
-  position: sticky;
-  top: calc(var(--nav-height) + 24px);
+/* ========================================
+   HEADING
+======================================== */
+
+.about-heading {
+  margin-bottom: 85px;
 }
 
-.about-avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--gradient);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  box-shadow: var(--shadow-glow);
-}
+.about-title {
+  max-width: 1000px;
 
-.about-avatar span {
   font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: white;
+  font-size: clamp(60px, 8.5vw, 108px);
+  font-weight: 400;
+
+  line-height: 0.98;
+  letter-spacing: -0.065em;
 }
 
-.about-sidebar h3 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.about-role {
+.about-title span {
   color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+
+  align-items: start;
+  gap: 110px;
+}
+
+/* ========================================
+   ABOUT TEXT
+======================================== */
+
+.about-main {
+  max-width: 560px;
+}
+
+.about-main p {
+  margin-bottom: 22px;
+
   font-size: 14px;
-  margin-bottom: 28px;
+  line-height: 2;
+
+  color: var(--text-muted);
 }
 
-.about-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-align: left;
-}
+.about-main .about-lead {
+  margin-bottom: 30px;
 
-.about-highlight {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: border-color 0.3s ease, background 0.3s ease;
-}
+  font-family: var(--font-display);
+  font-size: clamp(23px, 3vw, 32px);
 
-.about-highlight:hover {
-  border-color: var(--border-hover);
-  background: var(--surface-hover);
-}
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
 
-.about-highlight-label {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-subtle);
-}
-
-.about-highlight-value {
-  font-size: 14px;
-  font-weight: 600;
   color: var(--text);
 }
 
-.about-content {
-  padding: 40px;
+/* ========================================
+   SIGNATURE
+======================================== */
+
+.about-signature {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-top: 45px;
+  padding-top: 22px;
+
+  border-top: 1px solid var(--border);
 }
 
-.about-content p {
+.about-signature span:first-child {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text);
+}
+
+.about-signature span:last-child {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--text-subtle);
+}
+
+/* ========================================
+   HIGHLIGHTS
+======================================== */
+
+.about-highlights {
+  border-top: 1px solid var(--border);
+}
+
+.about-highlights-heading {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.about-highlights-heading span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-subtle);
+}
+
+.about-highlight {
+  display: grid;
+  grid-template-columns: 35px 1fr 20px;
+
+  align-items: start;
+  gap: 15px;
+
+  padding: 30px 0;
+
+  border-bottom: 1px solid var(--border);
+
+  transition: padding 250ms ease;
+}
+
+.about-highlight:hover {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.about-highlight-number {
+  padding-top: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+
+  color: var(--text-subtle);
+}
+
+.about-highlight h3 {
+  margin-bottom: 10px;
+
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.about-highlight p {
+  max-width: 330px;
+
+  font-size: 12px;
+  line-height: 1.9;
+
   color: var(--text-muted);
-  font-size: 16px;
-  line-height: 1.85;
-  margin-bottom: 20px;
 }
 
-.about-content p:last-child {
-  margin-bottom: 0;
+.about-highlight-arrow {
+  color: var(--text-subtle);
+  font-size: 15px;
+
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
 }
 
-@media (max-width: 768px) {
-  .about-grid {
+.about-highlight:hover .about-highlight-arrow {
+  color: var(--text);
+  transform: translate(3px, -3px);
+}
+
+/* ========================================
+   LOCATION
+======================================== */
+
+.about-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding-top: 25px;
+}
+
+.about-location > span:last-child {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-subtle);
+}
+
+.about-location-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #648a55;
+}
+
+/* ========================================
+   BOTTOM STATEMENT
+======================================== */
+
+.about-bottom {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  margin-top: 100px;
+}
+
+.about-bottom span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-subtle);
+}
+
+.about-bottom-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1000px) {
+  .about-layout {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 850px) {
+  .about-heading {
+    margin-bottom: 60px;
+  }
+
+  .about-layout {
     grid-template-columns: 1fr;
+    gap: 65px;
   }
 
-  .about-sidebar {
-    position: static;
+  .about-main {
+    max-width: 650px;
   }
 
-  .about-content {
-    padding: 28px;
+  .about-highlights {
+    max-width: 650px;
+  }
+}
+
+@media (max-width: 500px) {
+  .about-heading {
+    margin-bottom: 45px;
+  }
+
+  .about-title {
+    font-size: clamp(48px, 12vw, 65px);
+  }
+
+  .about-main p {
+    font-size: 13px;
+  }
+
+  .about-main .about-lead {
+    font-size: 24px;
+  }
+
+  .about-highlight {
+    grid-template-columns: 25px 1fr 15px;
+    gap: 10px;
+    padding: 25px 0;
+  }
+
+  .about-highlight h3 {
+    font-size: 19px;
+  }
+
+  .about-bottom {
+    gap: 10px;
+    margin-top: 65px;
+  }
+
+  .about-bottom span {
+    font-size: 7px;
   }
 }

@@ -1,103 +1,137 @@
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
-import "@/styles/about.css";
+import { m } from "framer-motion";
+import "../styles/about.css";
 
 const highlights = [
-  { label: "Focus", value: "Frontend Engineering" },
-  { label: "Stack", value: "React & TypeScript" },
-  { label: "Studying", value: "System Design" },
-  { label: "Approach", value: "Design-first" },
+  {
+    number: "01",
+    title: "Thoughtful Design",
+    text: "Creating clean, intuitive interfaces that make digital experiences feel effortless.",
+  },
+  {
+    number: "02",
+    title: "Modern Development",
+    text: "Building responsive, performant websites with reliable frontend and backend architecture.",
+  },
+  {
+    number: "03",
+    title: "Business Focus",
+    text: "Developing practical digital solutions that help businesses connect with customers and grow.",
+  },
 ];
 
-const sidebarVariants: Variants = {
-  hidden: { opacity: 0, x: -40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-  },
-};
-
-const contentVariants: Variants = {
-  hidden: { opacity: 0, x: 40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.22, 1, 0.36, 1] as const,
-      delay: 0.15,
-    },
-  },
-};
-
-export default function About() {
+function About() {
   return (
-    <section className="about" id="about">
+    <section className="about-section" id="about">
       <div className="container">
-        <div className="section-header">
-          <p className="section-label">About</p>
-          <h2 className="section-title">Who I am</h2>
+        {/* Section Heading */}
+        <m.div
+          className="about-heading"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <span className="section-label">A LITTLE ABOUT ME</span>
+
+          <h2 className="about-title">
+            I believe good
+            <br />
+            <span>technology starts</span>
+            <br />
+            with people.
+          </h2>
+        </m.div>
+
+        {/* Main Content */}
+        <div className="about-layout">
+          <m.div
+            className="about-main"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <p className="about-lead">
+              I'm Emeka Egejuru, a web designer and developer
+              passionate about turning ideas into meaningful
+              digital experiences.
+            </p>
+
+            <p>
+              I work across design and development, creating
+              modern websites that combine thoughtful visual
+              experiences with functional, reliable technology.
+            </p>
+
+            <p>
+              My approach goes beyond writing code. I take time
+              to understand the people, problems and goals behind
+              every project, so the final product serves a real
+              purpose.
+            </p>
+
+            <p>
+              From business websites to e-commerce platforms,
+              I enjoy building digital experiences that help
+              businesses establish their presence, reach their
+              audience and create better customer experiences.
+            </p>
+
+            <div className="about-signature">
+              <span>EMEKA EGEJURU</span>
+              <span>WEB DESIGNER & DEVELOPER</span>
+            </div>
+          </m.div>
+
+          {/* Highlights */}
+          <m.div
+            className="about-highlights"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            <div className="about-highlights-heading">
+              <span>WHAT DEFINES MY WORK</span>
+              <span>01 — 03</span>
+            </div>
+
+            {highlights.map((item) => (
+              <div
+                className="about-highlight"
+                key={item.number}
+              >
+                <span className="about-highlight-number">
+                  {item.number}
+                </span>
+
+                <div className="about-highlight-content">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+
+                <span className="about-highlight-arrow">
+                  ↗
+                </span>
+              </div>
+            ))}
+
+            <div className="about-location">
+              <span className="about-location-dot" />
+              <span>BASED IN LAGOS, NIGERIA</span>
+            </div>
+          </m.div>
         </div>
 
-        <div className="about-grid">
-          <motion.div
-            className="about-sidebar glass-card"
-            variants={sidebarVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <div className="about-avatar">
-              <span>E</span>
-            </div>
-            <h3>Emeka</h3>
-            <p className="about-role">Frontend Developer</p>
-
-            <div className="about-highlights">
-              {highlights.map((item) => (
-                <div key={item.label} className="about-highlight">
-                  <span className="about-highlight-label">{item.label}</span>
-                  <span className="about-highlight-value">{item.value}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="about-content glass-card"
-            variants={contentVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-          >
-            <p>
-              I'm a software engineer with a strong focus on frontend
-              development, building fast, responsive, and user-friendly web
-              applications with React, TypeScript, Next.js, HTML, and CSS. I
-              enjoy turning ideas into polished digital experiences that are
-              both visually appealing and easy to use.
-            </p>
-
-            <p>
-              Beyond the frontend, I'm expanding my expertise into backend
-              development with Node.js, Express, PostgreSQL, Prisma, and REST
-              APIs. I'm also exploring AI integration to build smarter
-              applications and learning how to design systems that are scalable,
-              maintainable, and production-ready.
-            </p>
-
-            <p>
-              I'm continuously improving my problem-solving skills by studying
-              data structures, algorithms, and system design while sharpening my
-              Git and collaborative development workflows. With a background in
-              Business Administration, I also bring a business-first perspective
-              to every project, ensuring the products I build solve real user
-              and business problems.
-            </p>
-          </motion.div>
+        {/* Bottom Statement */}
+        <div className="about-bottom">
+          <span>THOUGHTFUL BY DESIGN.</span>
+          <span className="about-bottom-line" />
+          <span>INTENTIONAL IN EXECUTION.</span>
         </div>
       </div>
     </section>
   );
 }
+
+export default About;

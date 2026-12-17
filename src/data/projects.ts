@@ -1,30 +1,48 @@
-import theLayerHausImg from "../assets/images/TheLayerHaus.png";
-import ImageGalleryImg from "../assets/images/ImageGallery.png";
-import AutoStudioImg from "../assets/images/AutoStudio.png";
+
+import theLayerHausImg from "../assets/images/TheLayerHaus-preview.webp";
+import KitroImg from "../assets/images/KITRO-preview.webp";
+import AutoStudioImg from "../assets/images/AutoStudio-preview.webp";
 import type { Project } from "../types";
 
 export const projects: Project[] = [
   {
-    title: "The Layer Haus",
+    title: "KITRO",
     description:
-      "TheLayerHaus interior design studio website showcasing curated interiors, window treatments, and home furnishings.",
-    tech: ["HTML", "CSS", "TypeScript"],
-    link: "https://auto-studio-eosin.vercel.app/",
-    image: theLayerHausImg,
+      "A full-stack football jersey ecommerce platform designed to deliver a seamless shopping experience, combining product discovery, secure checkout and order management.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Paystack",
+      "Cloudinary",
+    ],
+    link: "https://kitro.ng",
+    image: KitroImg,
   },
   {
-    title: "Image Gallery",
+    title: "The Layer Haus",
     description:
-      "A modern image gallery built with React, TypeScript, and Unsplash API.",
-    tech: ["React", "TypeScript"],
-    link: "https://image-gallery-one-chi-81.vercel.app/",
-    image: ImageGalleryImg,
+      "A premium digital presence for an interior design studio, showcasing curated interiors, services and completed projects through an elegant, responsive experience.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Framer Motion",
+      "CSS",
+    ],
+    link: "https://the-layer-haus.com",
+    image: theLayerHausImg,
   },
   {
     title: "AutoStudio",
     description:
-      "Luxury vehicle showcase built with React, TypeScript and Vite.",
-    tech: ["React", "TypeScript"],
+      "A premium automotive website concept featuring refined visual presentation, modern layouts and an engaging browsing experience.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "CSS",
+    ],
     link: "https://rainbow-dusk-68a6e4.netlify.app/",
     image: AutoStudioImg,
   },

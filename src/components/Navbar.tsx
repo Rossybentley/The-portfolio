@@ -1,109 +1,267 @@
-import { useState, useEffect, useCallback } from "react";
-import { motion } from "framer-motion";
-import "@/styles/navbar.css";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import "../styles/navbar.css";
 
 const navLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Expertise", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+const menuVariants = {
+  closed: {
+    opacity: 0,
+    y: -15,
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+  },
+};
+
+const linkVariants = {
+  closed: {
+    opacity: 0,
+    y: 18,
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+  },
+};
+
+function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("#home");
+  const [activeSection, setActiveSection] = useState("home");
 
-  const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 20);
-  }, []);
+  const shouldReduceMotion = useReducedMotion();
 
+  // Scroll detection
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
 
-  useEffect(() => {
-    const sections = navLinks.map((l) => document.querySelector(l.href));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
-          }
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
+      let current = "home";
 
-    sections.forEach((s) => {
-      if (s) observer.observe(s);
+      navLinks.forEach((link) => {
+        const section = document.getElementById(link.href.slice(1));
+
+        if (
+          section &&
+          window.scrollY >= section.offsetTop - 200
+        ) {
+          current = section.id;
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
     });
 
-    return () => observer.disconnect();
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
+  // Mobile menu behaviour
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
-    <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <div className="container nav-content">
-        <a href="#home" className="logo" onClick={closeMenu}>
-          <span className="logo-mark">E</span>
-          Emeka
+    <header
+      className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
+    >
+      <div className="container navbar-container">
+
+        {/* BRAND */}
+
+        <a
+          href="#home"
+          className="navbar-brand"
+          onClick={closeMenu}
+          aria-label="Emeka Egejuru - Home"
+        >
+          <span className="brand-symbol">E.</span>
+
+          <span className="brand-name">
+            EMEKA EGEJURU
+          </span>
         </a>
 
-        <div
-          className={`hamburger ${menuOpen ? "active" : ""}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          role="button"
-          tabIndex={0}
-          aria-label="Toggle menu"
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") setMenuOpen(!menuOpen);
-          }}
+        {/* DESKTOP NAVIGATION */}
+
+        <nav
+          className="navbar-links"
+          aria-label="Main navigation"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className={
+                activeSection === link.href.slice(1)
+                  ? "active"
+                  : ""
+              }
+              aria-current={
+                activeSection === link.href.slice(1)
+                  ? "location"
+                  : undefined
+              }
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* CTA */}
+
+        <a
+          href="#contact"
+          className="navbar-cta"
+        >
+          Let's talk
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        {/* MOBILE TOGGLE */}
+
+        <button
+          type="button"
+          className={`navbar-toggle ${
+            menuOpen ? "is-open" : ""
+          }`}
+          onClick={() => setMenuOpen((previous) => !previous)}
+          aria-label={
+            menuOpen ? "Close navigation" : "Open navigation"
+          }
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span />
           <span />
-          <span />
-        </div>
+        </button>
 
-        <ul className={`nav-links ${menuOpen ? "show-menu" : ""}`}>
-          {navLinks.map((link, i) => (
-            <motion.li
-              key={link.href}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.05 }}
-            >
-              <a
-                href={link.href}
-                onClick={closeMenu}
-                className={activeSection === link.href ? "active" : ""}
-              >
-                {link.label}
-                {activeSection === link.href && (
-                  <motion.div
-                    className="nav-active-indicator"
-                    layoutId="activeNav"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </a>
-            </motion.li>
-          ))}
-          <li className="nav-cta">
-            <a
-              href="#contact"
-              className="btn-primary nav-hire-btn"
-              onClick={closeMenu}
-            >
-              Hire me
-            </a>
-          </li>
-        </ul>
       </div>
-    </nav>
+
+      {/* MOBILE NAVIGATION */}
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            className="mobile-menu"
+            aria-label="Mobile navigation"
+            variants={menuVariants}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : {
+                    duration: 0.35,
+                    ease: [0.22, 1, 0.36, 1],
+                  }
+            }
+          >
+            <div className="mobile-menu-inner">
+
+              <span className="mobile-menu-label">
+                NAVIGATION
+              </span>
+
+              {navLinks.map((link, index) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  variants={linkVariants}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.45,
+                          delay: index * 0.065,
+                          ease: [0.22, 1, 0.36, 1],
+                        }
+                  }
+                  className={
+                    activeSection === link.href.slice(1)
+                      ? "mobile-link active"
+                      : "mobile-link"
+                  }
+                >
+                  <span className="mobile-link-number">
+                    0{index + 1}
+                  </span>
+
+                  <span className="mobile-link-text">
+                    {link.label}
+                  </span>
+
+                  <span
+                    className="mobile-link-arrow"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+                </motion.a>
+              ))}
+
+              {/* MENU FOOTER */}
+
+              <div className="mobile-menu-footer">
+                <span>EMEKA EGEJURU</span>
+                <span>LAGOS, NIGERIA</span>
+              </div>
+
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
+    </header>
   );
 }
+
+export default Navbar;

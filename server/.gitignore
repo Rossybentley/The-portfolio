@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Build output
+dist/
+build/
+server/dist/
+server/build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local development
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Generated Prisma files
+/src/generated/prisma
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db

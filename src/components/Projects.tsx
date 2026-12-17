@@ -1,125 +1,144 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
-import { ExternalLink, Github } from "./Icons";
+import { m } from "framer-motion";
 import { projects } from "../data/projects";
-import "@/styles/projects.css";
+import "../styles/projects.css";
 
-export default function Projects() {
+function Projects() {
+  const projectCount = String(projects.length).padStart(2, "0");
+
   return (
-    <section className="projects" id="projects">
+    <section className="projects-section" id="projects">
       <div className="container">
-        <div className="section-header">
-          <p className="section-label">Portfolio</p>
-          <h2 className="section-title">Selected work</h2>
-          <p className="section-subtitle">
-            A collection of projects that showcase my approach to clean code,
-            responsive design, and user-focused development.
+        {/* Heading */}
+        <m.div
+          className="projects-heading"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div>
+            <span className="section-label">
+              SELECTED WORK — 01/{projectCount}
+            </span>
+
+            <h2 className="projects-title">
+              Selected
+              <br />
+              <span>projects.</span>
+            </h2>
+          </div>
+
+          <p className="projects-intro">
+            A collection of digital experiences and products
+            built through thoughtful design, modern development
+            and practical problem-solving.
           </p>
+        </m.div>
+
+        {/* Projects */}
+        <div className="projects-list">
+          {projects.map((project, index) => {
+            const isFeatured = index === 0;
+
+            return (
+              <m.article
+                className={`project-item ${
+                  isFeatured ? "project-item-featured" : ""
+                }`}
+                key={project.title}
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.7,
+                  delay: index * 0.08,
+                }}
+              >
+                {/* Project Image */}
+                <div className="project-preview">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title}`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={`${project.title} project preview`}
+                      loading={isFeatured ? "eager" : "lazy"}
+                      fetchPriority={isFeatured ? "high" : "auto"}
+                      decoding="async"
+                      width="1200"
+                      height="800"
+                    />
+
+                    <div className="project-preview-overlay">
+                      <span>VIEW PROJECT</span>
+                      <span>↗</span>
+                    </div>
+                  </a>
+
+                  <span className="project-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                {/* Project Information */}
+                <div className="project-details">
+                  <div className="project-details-top">
+                    <span className="project-category">
+                      PROJECT / {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <span className="project-arrow">↗</span>
+                  </div>
+
+                  <h3>{project.title}</h3>
+
+                  <p>{project.description}</p>
+
+                  <div className="project-technologies">
+                    {project.tech.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
+
+                  <div className="project-links">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View live project <span>↗</span>
+                    </a>
+
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Source code <span>↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </m.article>
+            );
+          })}
         </div>
 
-        <div className="project-grid">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              index={index}
-              featured={index === 0}
-            />
-          ))}
+        {/* Footer */}
+        <div className="projects-footer">
+          <span>THOUGHTFULLY DESIGNED.</span>
+
+          <span className="projects-footer-line" />
+
+          <span>BUILT WITH PURPOSE.</span>
         </div>
       </div>
     </section>
   );
 }
 
-function ProjectCard({
-  project,
-  index,
-  featured,
-}: {
-  project: (typeof projects)[number];
-  index: number;
-  featured: boolean;
-}) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-100, 100], [3, -3]);
-  const rotateY = useTransform(x, [-100, 100], [-3, 3]);
-
-  function handleMouse(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set(e.clientX - rect.left - rect.width / 2);
-    y.set(e.clientY - rect.top - rect.height / 2);
-  }
-
-  function handleMouseLeave() {
-    x.set(0);
-    y.set(0);
-  }
-
-  return (
-    <motion.article
-      className={`project-card glass-card ${featured ? "project-card--featured" : ""}`}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      style={{ rotateX, rotateY, transformPerspective: 800 }}
-      onMouseMove={handleMouse}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div className="project-image-wrap">
-        <img src={project.image} alt={project.title} loading="lazy" />
-        <div className="project-overlay">
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary project-link-btn"
-          >
-            View live site
-            <ExternalLink size={14} />
-          </a>
-        </div>
-      </div>
-
-      <div className="project-body">
-        <div className="project-meta">
-          <span className="project-index">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h3>{project.title}</h3>
-        </div>
-        <p>{project.description}</p>
-        <div className="project-footer">
-          <div className="tech">
-            {project.tech.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-          <div className="project-links">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-social-link"
-              aria-label="Live site"
-            >
-              <ExternalLink size={16} />
-            </a>
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-social-link"
-                aria-label="GitHub repository"
-              >
-                <Github size={16} />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </motion.article>
-  );
-}
+export default Projects;
