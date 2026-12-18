@@ -1,5 +1,11 @@
 import { m } from "framer-motion";
-import { Github, LinkedIn, Twitter, ExternalLink } from "./Icons";
+import {
+  Github,
+  LinkedIn,
+  Twitter,
+  ExternalLink,
+  ArrowRight,
+} from "./Icons";
 import "../styles/footer.css";
 
 const socialLinks = [
@@ -34,7 +40,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        {/* MAIN CTA */}
+        {/* Main CTA */}
         <m.div
           className="footer-cta"
           initial={{ opacity: 0, y: 30 }}
@@ -54,11 +60,11 @@ export default function Footer() {
 
           <a href="#contact" className="footer-cta-link">
             Start a conversation
-           <ExternalLink size={17} />
+            <ExternalLink size={17} />
           </a>
         </m.div>
 
-        {/* FOOTER MAIN */}
+        {/* Footer Main */}
         <div className="footer-main">
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
@@ -77,7 +83,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* NAVIGATION */}
+          {/* Navigation */}
           <div className="footer-navigation">
             <span className="footer-column-label">
               EXPLORE
@@ -87,13 +93,13 @@ export default function Footer() {
               {footerLinks.map((link) => (
                 <a key={link.href} href={link.href}>
                   {link.label}
-                  <span>↗</span>
+                  <ExternalLink size={14} />
                 </a>
               ))}
             </nav>
           </div>
 
-          {/* SOCIALS */}
+          {/* Social Links */}
           <div className="footer-social">
             <span className="footer-column-label">
               ELSEWHERE
@@ -116,15 +122,19 @@ export default function Footer() {
                   }}
                 >
                   <link.icon size={18} />
+
                   <span>{link.label}</span>
-                  <span className="social-arrow">↗</span>
+
+                  <span className="social-arrow" aria-hidden="true">
+                    <ExternalLink size={14} />
+                  </span>
                 </m.a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* BOTTOM BAR */}
+        {/* Bottom Bar */}
         <div className="footer-bottom">
           <span>
             © {year} EMEKA EGEJURU. ALL RIGHTS RESERVED.
@@ -132,7 +142,10 @@ export default function Footer() {
 
           <a href="#home" className="footer-back-top">
             BACK TO TOP
-            <span>↑</span>
+            <ArrowRight
+              size={16}
+              className="footer-back-top-icon"
+            />
           </a>
 
           <span>

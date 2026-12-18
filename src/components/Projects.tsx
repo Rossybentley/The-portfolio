@@ -75,7 +75,10 @@ function Projects() {
 
                     <div className="project-preview-overlay">
                       <span>VIEW PROJECT</span>
-                      <span>↗</span>
+
+                      <span aria-hidden="true">
+                        <ExternalLink size={20} />
+                      </span>
                     </div>
                   </a>
 
@@ -91,9 +94,12 @@ function Projects() {
                       PROJECT / {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <span className="project-arrow" aria-hidden="true">
-  <ExternalLink size={19} />
-</span>
+                    <span
+                      className="project-arrow"
+                      aria-hidden="true"
+                    >
+                      <ExternalLink size={19} />
+                    </span>
                   </div>
 
                   <h3>{project.title}</h3>
@@ -112,7 +118,8 @@ function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View live project <span><ExternalLink size={19} /></span>
+                      View live project
+                      <ExternalLink size={14} />
                     </a>
 
                     {project.github && (
@@ -121,7 +128,8 @@ function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Source code <span><ExternalLink size={19} /></span>
+                        Source code
+                        <ExternalLink size={14} />
                       </a>
                     )}
                   </div>

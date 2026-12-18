@@ -109,7 +109,11 @@ function Skills() {
             >
               <div className="skill-card-top">
                 <span>{group.number} / 04</span>
-                <span className="skill-card-icon" aria-hidden="true">
+
+                <span
+                  className="skill-card-icon"
+                  aria-hidden="true"
+                >
                   <ExternalLink size={19} />
                 </span>
               </div>

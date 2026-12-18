@@ -7,6 +7,8 @@ import {
   type Project,
 } from "../services/project.service";
 
+import { ArrowRight } from "../components/Icons";
+
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function createSlug(value: string) {
@@ -197,14 +199,17 @@ function EditProject() {
       <div className="admin-page-intro">
         <div>
           <span className="admin-eyebrow">PORTFOLIO CONTENT</span>
+
           <h2>
             Edit project<span>.</span>
           </h2>
+
           <p>Update your project information and settings.</p>
         </div>
 
         <Link to="/admin/projects" className="admin-secondary-button">
-          ← Back to projects
+          <ArrowRight size={15} className="admin-back-icon" />
+          <span>Back to projects</span>
         </Link>
       </div>
 
@@ -360,6 +365,7 @@ function EditProject() {
               checked={featured}
               onChange={(e) => setFeatured(e.target.checked)}
             />
+
             <span>
               <strong>Featured project</strong>
               <small>Highlight this project on your portfolio.</small>
@@ -372,6 +378,7 @@ function EditProject() {
               checked={published}
               onChange={(e) => setPublished(e.target.checked)}
             />
+
             <span>
               <strong>Publish project</strong>
               <small>Make this project visible to visitors.</small>
@@ -393,7 +400,8 @@ function EditProject() {
             className="admin-primary-button"
             disabled={saving || uploading}
           >
-            {saving ? "Saving changes..." : "Update project ↗"}
+            <span>{saving ? "Saving changes..." : "Update project"}</span>
+            {!saving && <ArrowRight size={16} />}
           </button>
         </div>
       </form>

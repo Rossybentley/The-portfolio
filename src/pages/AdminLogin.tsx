@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import { ArrowRight } from "../components/Icons";
 import "../styles/admin.css";
 
 function AdminLogin() {
@@ -17,7 +18,8 @@ function AdminLogin() {
     setError("");
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL =
+        import.meta.env.VITE_API_URL || "http://localhost:5000";
 
       const response = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
@@ -31,7 +33,9 @@ function AdminLogin() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Login failed. Please try again.");
+        throw new Error(
+          data.message || "Login failed. Please try again."
+        );
       }
 
       navigate("/admin/dashboard");
@@ -49,9 +53,10 @@ function AdminLogin() {
   return (
     <div className="admin-login">
       <div className="admin-login-card">
-        <a href="/" className="admin-back-link">
-          ← Back to portfolio
-        </a>
+        <Link to="/" className="admin-back-link">
+          <ArrowRight size={15} className="admin-back-icon" />
+          <span>Back to portfolio</span>
+        </Link>
 
         <div className="admin-login-heading">
           <span className="admin-eyebrow">PRIVATE ACCESS</span>
@@ -94,11 +99,18 @@ function AdminLogin() {
             />
           </div>
 
-          {error && <div className="admin-error">{error}</div>}
+          {error && (
+            <div className="admin-error">
+              {error}
+            </div>
+          )}
 
           <button type="submit" disabled={loading}>
-            {loading ? "Signing in..." : "Sign in to dashboard"}
-            {!loading && <span>↗</span>}
+            <span>
+              {loading ? "Signing in..." : "Sign in to dashboard"}
+            </span>
+
+            {!loading && <ArrowRight size={17} />}
           </button>
         </form>
 

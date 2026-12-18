@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, ExternalLink } from "../components/Icons";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -154,9 +155,10 @@ function AddProject() {
           <p>Create and publish a new portfolio project.</p>
         </div>
 
-        <Link to="/admin/projects" className="admin-secondary-button">
-          ← Back to projects
-        </Link>
+       <Link to="/admin/projects" className="admin-secondary-button">
+  <ArrowRight size={15} className="admin-back-icon" />
+  <span>Back to projects</span>
+</Link>
       </div>
 
       {error && <div className="admin-error">{error}</div>}
@@ -226,9 +228,7 @@ function AddProject() {
           </div>
 
           <div className="admin-field">
-            <label htmlFor="technologies">
-              Technologies *
-            </label>
+            <label htmlFor="technologies">Technologies *</label>
             <input
               id="technologies"
               value={technologies}
@@ -251,7 +251,7 @@ function AddProject() {
               <img src={imageUrl} alt="Project preview" />
             ) : (
               <>
-                <span>＋</span>
+                <span className="admin-upload-icon">+</span>
                 <strong>
                   {uploading ? "Uploading..." : "Choose project image"}
                 </strong>
@@ -317,6 +317,7 @@ function AddProject() {
               checked={featured}
               onChange={(e) => setFeatured(e.target.checked)}
             />
+
             <span>
               <strong>Featured project</strong>
               <small>Highlight this project on your portfolio.</small>
@@ -329,6 +330,7 @@ function AddProject() {
               checked={published}
               onChange={(e) => setPublished(e.target.checked)}
             />
+
             <span>
               <strong>Publish project</strong>
               <small>Make this project visible to visitors.</small>
@@ -350,7 +352,8 @@ function AddProject() {
             className="admin-primary-button"
             disabled={saving || uploading}
           >
-            {saving ? "Saving project..." : "Save project ↗"}
+            <span>{saving ? "Saving project..." : "Save project"}</span>
+            {!saving && <ExternalLink size={15} />}
           </button>
         </div>
       </form>

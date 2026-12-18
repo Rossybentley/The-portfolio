@@ -342,3 +342,11 @@
     grid-column: auto;
   }
 }
+.footer-back-top-icon {
+  transform: rotate(-90deg);
+  transition: transform 0.3s ease;
+}
+
+.footer-back-top:hover .footer-back-top-icon {
+  transform: rotate(-90deg) translateX(3px);
+}

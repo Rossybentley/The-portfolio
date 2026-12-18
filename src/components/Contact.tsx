@@ -20,10 +20,10 @@ function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
 
-  const sendEmail = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const sendEmail = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-    if (!formRef.current) return;
+    if (!formRef.current || status === "sending") return;
 
     setStatus("sending");
 
@@ -38,12 +38,17 @@ function Contact() {
       setStatus("success");
       formRef.current.reset();
 
-      setTimeout(() => setStatus("idle"), 5000);
+      window.setTimeout(() => {
+        setStatus("idle");
+      }, 5000);
     } catch (error) {
       console.error("Email send failed:", error);
+
       setStatus("error");
 
-      setTimeout(() => setStatus("idle"), 5000);
+      window.setTimeout(() => {
+        setStatus("idle");
+      }, 5000);
     }
   };
 
@@ -57,7 +62,7 @@ function Contact() {
         </div>
 
         <div className="contact-layout">
-          {/* LEFT CONTENT */}
+          {/* Left Content */}
           <m.div
             className="contact-info"
             initial={{ opacity: 0, x: -30 }}
@@ -100,7 +105,7 @@ function Contact() {
             </div>
           </m.div>
 
-          {/* CONTACT FORM */}
+          {/* Contact Form */}
           <m.div
             className="contact-card"
             initial={{ opacity: 0, x: 30 }}
@@ -110,9 +115,10 @@ function Contact() {
           >
             <div className="contact-card-heading">
               <span>01 / PROJECT ENQUIRY</span>
+
               <span aria-hidden="true">
-  <ExternalLink size={18} />
-</span>
+                <ExternalLink size={18} />
+              </span>
             </div>
 
             <AnimatePresence mode="wait">

@@ -1,30 +1,42 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import {
+  DashboardIcon,
+  FolderIcon,
+  PlusIcon,
+  ImageIcon,
+  SettingsIcon,
+  ExternalLink,
+  LogOut,
+} from "../Icons";
+
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const navigation = [
   {
     label: "Overview",
     path: "/admin/dashboard",
-    icon: "◫",
+    icon: DashboardIcon,
   },
   {
     label: "Projects",
     path: "/admin/projects",
-    icon: "▤",
+    icon: FolderIcon,
   },
   {
     label: "Add New Project",
     path: "/admin/projects/new",
-    icon: "+",
+    icon: PlusIcon,
   },
   {
     label: "Media Library",
     path: "/admin/media",
-    icon: "▧",
+    icon: ImageIcon,
   },
   {
     label: "Settings",
     path: "/admin/settings",
-    icon: "⚙",
+    icon: SettingsIcon,
   },
 ];
 
@@ -33,26 +45,24 @@ function AdminSidebar() {
 
   const handleLogout = async () => {
     try {
-      const API_URL =
-        import.meta.env.VITE_API_URL || "http://localhost:5000";
-
       const response = await fetch(`${API_URL}/api/auth/logout`, {
         method: "POST",
         credentials: "include",
       });
 
       if (!response.ok) {
-        throw new Error("Logout failed.");
+        console.error("Server logout failed.");
       }
-
-      navigate("/admin", { replace: true });
     } catch (error) {
-      console.error("Logout error:", error);
+      console.error("Logout request failed:", error);
+    } finally {
+      navigate("/admin", { replace: true });
     }
   };
 
   return (
     <aside className="admin-sidebar">
+      {/* Brand */}
       <div className="admin-sidebar-brand">
         <span className="admin-brand-mark">E.</span>
 
@@ -62,35 +72,51 @@ function AdminSidebar() {
         </div>
       </div>
 
+      {/* Navigation */}
       <div className="admin-sidebar-section">
         <span className="admin-sidebar-label">WORKSPACE</span>
 
-        <nav>
-          {navigation.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/admin/dashboard"}
-              className={({ isActive }) =>
-                `admin-nav-link ${isActive ? "active" : ""}`
-              }
-            >
-              <span className="admin-nav-icon">{item.icon}</span>
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
+        <nav aria-label="Admin navigation">
+          {navigation.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === "/admin/dashboard"}
+                className={({ isActive }) =>
+                  `admin-nav-link ${isActive ? "active" : ""}`
+                }
+              >
+                <span className="admin-nav-icon">
+                  <Icon size={18} />
+                </span>
+
+                <span>{item.label}</span>
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
 
+      {/* Bottom Actions */}
       <div className="admin-sidebar-bottom">
-        <button onClick={() => navigate("/")}>
-          <span>↗</span>
-          View Portfolio
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+        >
+          <ExternalLink size={17} />
+          <span>View Portfolio</span>
         </button>
 
-        <button onClick={handleLogout} className="admin-logout">
-          <span>⇥</span>
-          Sign Out
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="admin-logout"
+        >
+          <LogOut size={17} />
+          <span>Sign Out</span>
         </button>
       </div>
     </aside>

@@ -111,9 +111,12 @@ function About() {
                   <p>{item.text}</p>
                 </div>
 
-               <span className="about-highlight-arrow" aria-hidden="true">
-  <ExternalLink size={19} />
-</span>
+                <span
+                  className="about-highlight-arrow"
+                  aria-hidden="true"
+                >
+                  <ExternalLink size={19} />
+                </span>
               </div>
             ))}
 

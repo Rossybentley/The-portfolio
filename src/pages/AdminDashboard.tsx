@@ -6,6 +6,7 @@ import {
   getAdminProjects,
   type Project,
 } from "../services/project.service";
+import { ExternalLink } from "../components/Icons";
 
 function AdminDashboard() {
   const { admin } = useOutletContext<AdminOutletContext>();
@@ -33,9 +34,17 @@ function AdminDashboard() {
     fetchProjects();
   }, []);
 
-  const published = projects.filter((project) => project.published).length;
-  const drafts = projects.filter((project) => !project.published).length;
-  const featured = projects.filter((project) => project.featured).length;
+  const published = projects.filter(
+    (project) => project.published
+  ).length;
+
+  const drafts = projects.filter(
+    (project) => !project.published
+  ).length;
+
+  const featured = projects.filter(
+    (project) => project.featured
+  ).length;
 
   const stats = [
     {
@@ -70,6 +79,7 @@ function AdminDashboard() {
 
   return (
     <div className="admin-dashboard">
+      {/* WELCOME */}
       <div className="admin-welcome">
         <span className="admin-eyebrow">OVERVIEW</span>
 
@@ -83,12 +93,14 @@ function AdminDashboard() {
         </p>
       </div>
 
+      {/* ERROR */}
       {error && (
         <div className="admin-error">
           {error}
         </div>
       )}
 
+      {/* STATISTICS */}
       <div className="admin-stats-grid">
         {stats.map((stat) => (
           <div className="admin-stat-card" key={stat.label}>
@@ -103,6 +115,7 @@ function AdminDashboard() {
         ))}
       </div>
 
+      {/* RECENT PROJECTS HEADING */}
       <div className="admin-section-heading">
         <div>
           <span className="admin-eyebrow">YOUR WORK</span>
@@ -110,28 +123,38 @@ function AdminDashboard() {
         </div>
 
         <Link to="/admin/projects">
-          View all projects ↗
+          <span>View all projects</span>
+          <ExternalLink size={15} />
         </Link>
       </div>
 
+      {/* PROJECT CONTENT */}
       {loading ? (
         <div className="admin-empty-state">
           Loading your projects...
         </div>
       ) : recentProjects.length === 0 ? (
         <div className="admin-empty-state">
-          <span>＋</span>
+          <span className="admin-empty-icon">＋</span>
+
           <h3>No projects yet.</h3>
-          <p>Start by adding your first portfolio project.</p>
+
+          <p>
+            Start by adding your first portfolio project.
+          </p>
 
           <Link to="/admin/projects/new">
-            Add your first project ↗
+            <span>Add your first project</span>
+            <ExternalLink size={15} />
           </Link>
         </div>
       ) : (
         <div className="admin-recent-projects">
           {recentProjects.map((project) => (
-            <div className="admin-recent-project" key={project.id}>
+            <div
+              className="admin-recent-project"
+              key={project.id}
+            >
               <div>
                 <h3>{project.title}</h3>
                 <span>{project.category}</span>
