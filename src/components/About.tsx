@@ -1,4 +1,5 @@
 import { m } from "framer-motion";
+import { ExternalLink } from "./Icons";
 import "../styles/about.css";
 
 const highlights = [
@@ -110,9 +111,9 @@ function About() {
                   <p>{item.text}</p>
                 </div>
 
-                <span className="about-highlight-arrow">
-                  ↗
-                </span>
+               <span className="about-highlight-arrow" aria-hidden="true">
+  <ExternalLink size={19} />
+</span>
               </div>
             ))}
 

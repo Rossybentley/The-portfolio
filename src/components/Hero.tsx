@@ -1,5 +1,6 @@
 import { m } from "framer-motion";
 import "../styles/hero.css";
+import { ExternalLink } from "./Icons";
 
 function Hero() {
   return (
@@ -46,7 +47,7 @@ function Hero() {
             <div className="hero-actions">
               <a href="#projects" className="btn-primary">
                 Explore my work
-                <span aria-hidden="true">↗</span>
+                <ExternalLink size={16} />
               </a>
 
               <a href="#contact" className="btn-secondary">

@@ -1,6 +1,5 @@
-
-import { motion } from "framer-motion";
-import { Github, LinkedIn, Twitter } from "./Icons";
+import { m } from "framer-motion";
+import { Github, LinkedIn, Twitter, ExternalLink } from "./Icons";
 import "../styles/footer.css";
 
 const socialLinks = [
@@ -34,12 +33,9 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-
       <div className="container">
-
         {/* MAIN CTA */}
-
-        <motion.div
+        <m.div
           className="footer-cta"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -58,14 +54,12 @@ export default function Footer() {
 
           <a href="#contact" className="footer-cta-link">
             Start a conversation
-            <span>↗</span>
+           <ExternalLink size={17} />
           </a>
-        </motion.div>
+        </m.div>
 
         {/* FOOTER MAIN */}
-
         <div className="footer-main">
-
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
               <span className="footer-logo-mark">E</span>
@@ -84,7 +78,6 @@ export default function Footer() {
           </div>
 
           {/* NAVIGATION */}
-
           <div className="footer-navigation">
             <span className="footer-column-label">
               EXPLORE
@@ -101,7 +94,6 @@ export default function Footer() {
           </div>
 
           {/* SOCIALS */}
-
           <div className="footer-social">
             <span className="footer-column-label">
               ELSEWHERE
@@ -109,7 +101,7 @@ export default function Footer() {
 
             <div className="footer-social-links">
               {socialLinks.map((link) => (
-                <motion.a
+                <m.a
                   key={link.label}
                   href={link.href}
                   target="_blank"
@@ -126,17 +118,14 @@ export default function Footer() {
                   <link.icon size={18} />
                   <span>{link.label}</span>
                   <span className="social-arrow">↗</span>
-                </motion.a>
+                </m.a>
               ))}
             </div>
           </div>
-
         </div>
 
         {/* BOTTOM BAR */}
-
         <div className="footer-bottom">
-
           <span>
             © {year} EMEKA EGEJURU. ALL RIGHTS RESERVED.
           </span>
@@ -149,11 +138,8 @@ export default function Footer() {
           <span>
             DESIGNED & DEVELOPED WITH PURPOSE.
           </span>
-
         </div>
-
       </div>
-
     </footer>
   );
 }

@@ -389,3 +389,20 @@ ul {
     transition-duration: 0.01ms !important;
   }
 }
+.about-highlight-arrow,
+.skill-card-icon,
+.project-arrow,
+.mobile-link-arrow,
+.social-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-highlight-arrow svg,
+.skill-card-icon svg,
+.project-arrow svg,
+.mobile-link-arrow svg,
+.social-arrow svg {
+  display: block;
+}

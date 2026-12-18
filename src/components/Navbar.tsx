@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+} from "framer-motion";
 import "../styles/navbar.css";
+import { ExternalLink } from "./Icons";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -111,9 +116,7 @@ function Navbar() {
       className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
     >
       <div className="container navbar-container">
-
         {/* BRAND */}
-
         <a
           href="#home"
           className="navbar-brand"
@@ -128,7 +131,6 @@ function Navbar() {
         </a>
 
         {/* DESKTOP NAVIGATION */}
-
         <nav
           className="navbar-links"
           aria-label="Main navigation"
@@ -154,17 +156,12 @@ function Navbar() {
         </nav>
 
         {/* CTA */}
-
-        <a
-          href="#contact"
-          className="navbar-cta"
-        >
+        <a href="#contact" className="navbar-cta">
           Let's talk
-          <span aria-hidden="true">↗</span>
+          <ExternalLink size={15} />
         </a>
 
         {/* MOBILE TOGGLE */}
-
         <button
           type="button"
           className={`navbar-toggle ${
@@ -180,14 +177,12 @@ function Navbar() {
           <span />
           <span />
         </button>
-
       </div>
 
       {/* MOBILE NAVIGATION */}
-
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav
+          <m.nav
             id="mobile-navigation"
             className="mobile-menu"
             aria-label="Mobile navigation"
@@ -205,13 +200,12 @@ function Navbar() {
             }
           >
             <div className="mobile-menu-inner">
-
               <span className="mobile-menu-label">
                 NAVIGATION
               </span>
 
               {navLinks.map((link, index) => (
-                <motion.a
+                <m.a
                   key={link.href}
                   href={link.href}
                   onClick={closeMenu}
@@ -239,27 +233,21 @@ function Navbar() {
                     {link.label}
                   </span>
 
-                  <span
-                    className="mobile-link-arrow"
-                    aria-hidden="true"
-                  >
-                    ↗
-                  </span>
-                </motion.a>
+                  <span className="mobile-link-arrow" aria-hidden="true">
+  <ExternalLink size={19} />
+</span>
+                </m.a>
               ))}
 
               {/* MENU FOOTER */}
-
               <div className="mobile-menu-footer">
                 <span>EMEKA EGEJURU</span>
                 <span>LAGOS, NIGERIA</span>
               </div>
-
             </div>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
-
     </header>
   );
 }

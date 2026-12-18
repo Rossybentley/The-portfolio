@@ -1,4 +1,5 @@
 import { m } from "framer-motion";
+import { ExternalLink } from "./Icons";
 import "../styles/skills.css";
 
 const skillGroups = [
@@ -108,7 +109,9 @@ function Skills() {
             >
               <div className="skill-card-top">
                 <span>{group.number} / 04</span>
-                <span className="skill-card-icon">↗</span>
+                <span className="skill-card-icon" aria-hidden="true">
+                  <ExternalLink size={19} />
+                </span>
               </div>
 
               <h3>{group.title}</h3>

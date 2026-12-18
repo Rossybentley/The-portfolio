@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
-import { Send, Check } from "./Icons";
+import { ExternalLink, Send, Check } from "./Icons";
 import "../styles/contact.css";
 
 const SERVICE_ID =
@@ -110,7 +110,9 @@ function Contact() {
           >
             <div className="contact-card-heading">
               <span>01 / PROJECT ENQUIRY</span>
-              <span>↗</span>
+              <span aria-hidden="true">
+  <ExternalLink size={18} />
+</span>
             </div>
 
             <AnimatePresence mode="wait">
