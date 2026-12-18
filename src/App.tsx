@@ -19,6 +19,9 @@ const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
 const ProjectsManagement = lazy(
   () => import("./pages/ProjectsManagement")
 );
+const ProjectCaseStudy = lazy(
+  () => import("./pages/ProjectCaseStudy")
+);
 const AddProject = lazy(() => import("./pages/AddProject"));
 const EditProject = lazy(() => import("./pages/EditProject"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
@@ -91,6 +94,12 @@ function App() {
         <Routes>
           {/* Public portfolio */}
           <Route path="/" element={<PortfolioHome />} />
+
+          {/* Project case studies */}
+<Route
+  path="/projects/:slug"
+  element={<ProjectCaseStudy />}
+/>
 
           {/* Admin login */}
           <Route path="/admin" element={<AdminLogin />} />
