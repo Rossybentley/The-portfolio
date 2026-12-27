@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
@@ -12,11 +13,23 @@ import uploadRoutes from "./routes/upload.routes.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://egejuruemeka.cv",
+  "https://www.egejuruemeka.cv",
+];
+
 app.use(helmet());
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
@@ -26,7 +39,7 @@ app.use(cookieParser());
 
 app.get("/", (_req, res) => {
   res.json({
-    message: "Emeka&apos;s Portfolio API is running!",
+    message: "Emeka's Portfolio API is running!",
   });
 });
 
@@ -46,7 +59,6 @@ app.get("/api/health", async (_req, res) => {
   }
 });
 
-// Authentication routes
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/uploads", uploadRoutes);
