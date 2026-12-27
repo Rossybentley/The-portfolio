@@ -1,15 +1,56 @@
+
+import { useEffect, useState } from "react";
 import { m } from "framer-motion";
 import { ExternalLink } from "./Icons";
-import { projects } from "../data/projects";
+import {
+  getPublicProjects,
+  type Project,
+} from "../services/project.service";
 import "../styles/projects.css";
 
 function Projects() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProjects() {
+      try {
+        const data = await getPublicProjects();
+
+        if (isMounted) {
+          setProjects(data);
+          setError("");
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to load projects."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadProjects();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const projectCount = String(projects.length).padStart(2, "0");
 
   return (
     <section className="projects-section" id="projects">
       <div className="container">
-        {/* Heading */}
         <m.div
           className="projects-heading"
           initial={{ opacity: 0, y: 25 }}
@@ -36,115 +77,130 @@ function Projects() {
           </p>
         </m.div>
 
-        {/* Projects */}
-        <div className="projects-list">
-          {projects.map((project, index) => {
-            const isFeatured = index === 0;
+        {loading && (
+          <p className="projects-status">Loading projects...</p>
+        )}
 
-            return (
-              <m.article
-                className={`project-item ${
-                  isFeatured ? "project-item-featured" : ""
-                }`}
-                key={project.title}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.7,
-                  delay: index * 0.08,
-                }}
-              >
-                {/* Project Image */}
-                <div className="project-preview">
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.title}`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={`${project.title} project preview`}
-                      loading={isFeatured ? "eager" : "lazy"}
-                      fetchPriority={isFeatured ? "high" : "auto"}
-                      decoding="async"
-                      width="1200"
-                      height="800"
-                    />
+        {!loading && error && (
+          <p className="projects-status" role="alert">
+            Projects couldn't be loaded. Please try again later.
+          </p>
+        )}
 
-                    <div className="project-preview-overlay">
-                      <span>VIEW PROJECT</span>
+        {!loading && !error && projects.length === 0 && (
+          <p className="projects-status">
+            New projects are coming soon.
+          </p>
+        )}
 
-                      <span aria-hidden="true">
-                        <ExternalLink size={20} />
-                      </span>
-                    </div>
-                  </a>
+        {!loading && !error && projects.length > 0 && (
+          <div className="projects-list">
+            {projects.map((project, index) => {
+              const isFeatured = index === 0;
 
-                  <span className="project-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-
-                {/* Project Information */}
-                <div className="project-details">
-                  <div className="project-details-top">
-                    <span className="project-category">
-                      PROJECT / {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <span
-                      className="project-arrow"
-                      aria-hidden="true"
-                    >
-                      <ExternalLink size={19} />
-                    </span>
-                  </div>
-
-                  <h3>{project.title}</h3>
-
-                  <p>{project.description}</p>
-
-                  <div className="project-technologies">
-                    {project.tech.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-
-                  <div className="project-links">
+              return (
+                <m.article
+                  className={`project-item ${
+                    isFeatured ? "project-item-featured" : ""
+                  }`}
+                  key={project.id}
+                  initial={{ opacity: 0, y: 35 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: index * 0.08,
+                  }}
+                >
+                  <div className="project-preview">
                     <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={`/projects/${project.slug}`}
+                      aria-label={`View ${project.title} case study`}
                     >
-                      View live project
-                      <ExternalLink size={14} />
+                      {project.imageUrl && (
+                        <img
+                          src={project.imageUrl}
+                          alt={`${project.title} project preview`}
+                          loading={isFeatured ? "eager" : "lazy"}
+                          fetchPriority={isFeatured ? "high" : "auto"}
+                          decoding="async"
+                          width="1200"
+                          height="800"
+                        />
+                      )}
+
+                      <div className="project-preview-overlay">
+                        <span>VIEW PROJECT</span>
+                        <span aria-hidden="true">
+                          <ExternalLink size={20} />
+                        </span>
+                      </div>
                     </a>
 
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Source code
+                    <span className="project-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="project-details">
+                    <div className="project-details-top">
+                      <span className="project-category">
+                        PROJECT / {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <span className="project-arrow" aria-hidden="true">
+                        <ExternalLink size={19} />
+                      </span>
+                    </div>
+
+                    <h3>{project.title}</h3>
+
+                    <p>{project.description}</p>
+
+                    <div className="project-technologies">
+                      {project.technologies.map((technology) => (
+                        <span key={technology}>{technology}</span>
+                      ))}
+                    </div>
+
+                    <div className="project-links">
+                      <a href={`/projects/${project.slug}`}>
+                        View case study
                         <ExternalLink size={14} />
                       </a>
-                    )}
-                  </div>
-                </div>
-              </m.article>
-            );
-          })}
-        </div>
 
-        {/* Footer */}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Live website
+                          <ExternalLink size={14} />
+                        </a>
+                      )}
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Source code
+                          <ExternalLink size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </m.article>
+              );
+            })}
+          </div>
+        )}
+
         <div className="projects-footer">
           <span>THOUGHTFULLY DESIGNED.</span>
-
           <span className="projects-footer-line" />
-
           <span>BUILT WITH PURPOSE.</span>
         </div>
       </div>
