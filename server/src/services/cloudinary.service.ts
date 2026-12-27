@@ -28,7 +28,9 @@ export function uploadToCloudinary(
 
     uploadStream.end(fileBuffer);
   });
-}export function deleteFromCloudinary(
+}
+
+export function deleteFromCloudinary(
   publicId: string
 ): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -37,16 +39,23 @@ export function uploadToCloudinary(
       { resource_type: "image" },
       (error, result) => {
         if (error) {
+          console.error("Cloudinary API error:", error);
           reject(error);
           return;
         }
 
-        if (result?.result !== "ok" && result?.result !== "not found") {
-          reject(new Error("Cloudinary image deletion failed."));
+        console.log("Cloudinary deletion response:", result);
+
+        if (result?.result === "ok" || result?.result === "not found") {
+          resolve();
           return;
         }
 
-        resolve();
+        reject(
+          new Error(
+            `Cloudinary deletion unsuccessful: ${result?.result ?? "Unknown response"}`
+          )
+        );
       }
     );
   });

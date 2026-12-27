@@ -1,3 +1,4 @@
+
 import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { LazyMotion, domAnimation } from "framer-motion";
@@ -12,6 +13,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Background from "./components/Background";
 import ScrollProgress from "./components/ScrollProgress";
+import MediaLibrary from "./pages/MediaLibrary";
 
 // Lazy-loaded admin components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -25,6 +27,7 @@ const ProjectCaseStudy = lazy(
 const AddProject = lazy(() => import("./pages/AddProject"));
 const EditProject = lazy(() => import("./pages/EditProject"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminSettings = lazy(() => import("./pages/AdminSettings"));
 
 function PortfolioHome() {
   useEffect(() => {
@@ -96,10 +99,10 @@ function App() {
           <Route path="/" element={<PortfolioHome />} />
 
           {/* Project case studies */}
-<Route
-  path="/projects/:slug"
-  element={<ProjectCaseStudy />}
-/>
+          <Route
+            path="/projects/:slug"
+            element={<ProjectCaseStudy />}
+          />
 
           {/* Admin login */}
           <Route path="/admin" element={<AdminLogin />} />
@@ -110,6 +113,8 @@ function App() {
             <Route path="projects" element={<ProjectsManagement />} />
             <Route path="projects/new" element={<AddProject />} />
             <Route path="projects/edit/:id" element={<EditProject />} />
+            <Route path="media" element={<MediaLibrary />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>
       </Suspense>

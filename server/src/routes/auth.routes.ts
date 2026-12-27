@@ -5,13 +5,14 @@ import {
   loginAdmin,
   logoutAdmin,
   getAdminProfile,
+  updateAdminProfile,
+  changeAdminPassword,
 } from "../controllers/admin.controller.js";
 
 import { requireAdmin } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
-// Limit repeated login attempts
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -28,5 +29,7 @@ router.post("/login", loginLimiter, loginAdmin);
 // Protected routes
 router.post("/logout", requireAdmin, logoutAdmin);
 router.get("/me", requireAdmin, getAdminProfile);
+router.patch("/profile", requireAdmin, updateAdminProfile);
+router.patch("/change-password", requireAdmin, changeAdminPassword);
 
 export default router;
