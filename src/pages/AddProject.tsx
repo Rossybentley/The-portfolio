@@ -1,3 +1,4 @@
+
 import { useState, type FormEvent, type ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "../components/Icons";
@@ -12,26 +13,58 @@ function createSlug(value: string) {
     .replace(/^-|-$/g, "");
 }
 
+function parseLines(value: string): string[] {
+  return value
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function AddProject() {
   const navigate = useNavigate();
 
+  // Basic project information
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("FULLSTACK");
   const [technologies, setTechnologies] = useState("");
+
+  // Project links and media
   const [liveUrl, setLiveUrl] = useState("");
   const [githubUrl, setGithubUrl] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [imagePublicId, setImagePublicId] = useState("");
+
+  // Case study information
+  const [role, setRole] = useState("");
+  const [year, setYear] = useState("");
+  const [overview, setOverview] = useState("");
+  const [challenge, setChallenge] = useState("");
+  const [solution, setSolution] = useState("");
+
+  // Structured case study content
+  const [features, setFeatures] = useState("");
+  const [process, setProcess] = useState("");
+  const [gallery, setGallery] = useState("");
+
+  // Development showcase
+  const [developmentTitle, setDevelopmentTitle] = useState("");
+  const [developmentDescription, setDevelopmentDescription] = useState("");
+  const [developmentImageUrl, setDevelopmentImageUrl] = useState("");
+  const [developmentImagePublicId, setDevelopmentImagePublicId] = useState("");
+
+  // Publishing options
   const [featured, setFeatured] = useState(false);
   const [published, setPublished] = useState(false);
 
+  // Form states
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  // Upload project image to Cloudinary
   const handleImageUpload = async (
     event: ChangeEvent<HTMLInputElement>
   ) => {
@@ -87,6 +120,7 @@ function AddProject() {
     }
   };
 
+  // Create project
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -105,16 +139,39 @@ function AddProject() {
       }
 
       const payload = {
+        // Basic information
         title,
         slug: createSlug(title),
         description,
         content: content || undefined,
         category,
         technologies: technologyList,
+
+        // Project media
         imageUrl: imageUrl || undefined,
         imagePublicId: imagePublicId || undefined,
         liveUrl: liveUrl || undefined,
         githubUrl: githubUrl || undefined,
+
+        // Case study information
+        role: role || undefined,
+        year: year ? Number(year) : undefined,
+        overview: overview || undefined,
+        challenge: challenge || undefined,
+        solution: solution || undefined,
+
+        // Structured case study content
+        features: parseLines(features),
+        process: parseLines(process),
+        gallery: parseLines(gallery),
+
+        // Development showcase
+        developmentTitle: developmentTitle || undefined,
+        developmentDescription: developmentDescription || undefined,
+        developmentImageUrl: developmentImageUrl || undefined,
+        developmentImagePublicId: developmentImagePublicId || undefined,
+
+        // Publishing
         featured,
         published,
       };
@@ -155,16 +212,18 @@ function AddProject() {
           <p>Create and publish a new portfolio project.</p>
         </div>
 
-       <Link to="/admin/projects" className="admin-secondary-button">
-  <ArrowRight size={15} className="admin-back-icon" />
-  <span>Back to projects</span>
-</Link>
+        <Link to="/admin/projects" className="admin-secondary-button">
+          <ArrowRight size={15} className="admin-back-icon" />
+          <span>Back to projects</span>
+        </Link>
       </div>
 
       {error && <div className="admin-error">{error}</div>}
       {success && <div className="admin-success">{success}</div>}
 
       <form onSubmit={handleSubmit} className="admin-project-form">
+
+        {/* BASIC PROJECT INFORMATION */}
         <div className="admin-form-panel">
           <div className="admin-form-panel-heading">
             <h3>Project information</h3>
@@ -240,6 +299,177 @@ function AddProject() {
           </div>
         </div>
 
+        {/* CASE STUDY INFORMATION */}
+        <div className="admin-form-panel">
+          <div className="admin-form-panel-heading">
+            <h3>Case study content</h3>
+            <p>
+              Tell the story behind the project and your contribution.
+            </p>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="role">Your role</label>
+            <input
+              id="role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              placeholder="e.g. Full-stack Developer"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="year">Project year</label>
+            <input
+              id="year"
+              type="number"
+              min="1900"
+              max="2100"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              placeholder="2026"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="overview">Project overview</label>
+            <textarea
+              id="overview"
+              value={overview}
+              onChange={(e) => setOverview(e.target.value)}
+              placeholder="Explain the project, its purpose and what you built..."
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="challenge">The challenge</label>
+            <textarea
+              id="challenge"
+              value={challenge}
+              onChange={(e) => setChallenge(e.target.value)}
+              placeholder="What problem were you solving?"
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="solution">Your solution</label>
+            <textarea
+              id="solution"
+              value={solution}
+              onChange={(e) => setSolution(e.target.value)}
+              placeholder="How did you approach and solve the problem?"
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="features">Key features</label>
+            <textarea
+              id="features"
+              value={features}
+              onChange={(e) => setFeatures(e.target.value)}
+              placeholder={
+                "User authentication\nAdmin dashboard\nResponsive design"
+              }
+              rows={5}
+            />
+            <small>Enter one feature per line.</small>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="process">Development process</label>
+            <textarea
+              id="process"
+              value={process}
+              onChange={(e) => setProcess(e.target.value)}
+              placeholder={
+                "Planning and research\nUI implementation\nBackend integration\nTesting and deployment"
+              }
+              rows={5}
+            />
+            <small>Enter one development stage per line.</small>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="gallery">Gallery image URLs</label>
+            <textarea
+              id="gallery"
+              value={gallery}
+              onChange={(e) => setGallery(e.target.value)}
+              placeholder={
+                "https://example.com/image-1.webp\nhttps://example.com/image-2.webp"
+              }
+              rows={4}
+            />
+            <small>Enter one image URL per line.</small>
+          </div>
+        </div>
+
+        {/* DEVELOPMENT SHOWCASE */}
+        <div className="admin-form-panel">
+          <div className="admin-form-panel-heading">
+            <h3>Development showcase</h3>
+            <p>
+              Highlight a particular development detail or technical decision.
+            </p>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentTitle">Section title</label>
+            <input
+              id="developmentTitle"
+              value={developmentTitle}
+              onChange={(e) => setDevelopmentTitle(e.target.value)}
+              placeholder="e.g. Building the experience"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentDescription">
+              Section description
+            </label>
+            <textarea
+              id="developmentDescription"
+              value={developmentDescription}
+              onChange={(e) =>
+                setDevelopmentDescription(e.target.value)
+              }
+              placeholder="Explain an interesting technical aspect of the project..."
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentImageUrl">
+              Development image URL
+            </label>
+            <input
+              id="developmentImageUrl"
+              type="url"
+              value={developmentImageUrl}
+              onChange={(e) => setDevelopmentImageUrl(e.target.value)}
+              placeholder="https://example.com/development-image.webp"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentImagePublicId">
+              Cloudinary public ID
+            </label>
+            <input
+              id="developmentImagePublicId"
+              value={developmentImagePublicId}
+              onChange={(e) =>
+                setDevelopmentImagePublicId(e.target.value)
+              }
+              placeholder="Optional Cloudinary public ID"
+            />
+          </div>
+        </div>
+
+        {/* PROJECT IMAGE */}
         <div className="admin-form-panel">
           <div className="admin-form-panel-heading">
             <h3>Project image</h3>
@@ -305,6 +535,7 @@ function AddProject() {
           </div>
         </div>
 
+        {/* PUBLISHING OPTIONS */}
         <div className="admin-form-panel">
           <div className="admin-form-panel-heading">
             <h3>Publishing options</h3>
@@ -320,7 +551,9 @@ function AddProject() {
 
             <span>
               <strong>Featured project</strong>
-              <small>Highlight this project on your portfolio.</small>
+              <small>
+                Highlight this project on your portfolio.
+              </small>
             </span>
           </label>
 
@@ -333,11 +566,14 @@ function AddProject() {
 
             <span>
               <strong>Publish project</strong>
-              <small>Make this project visible to visitors.</small>
+              <small>
+                Make this project visible to visitors.
+              </small>
             </span>
           </label>
         </div>
 
+        {/* FORM ACTIONS */}
         <div className="admin-form-actions">
           <button
             type="button"
@@ -352,7 +588,9 @@ function AddProject() {
             className="admin-primary-button"
             disabled={saving || uploading}
           >
-            <span>{saving ? "Saving project..." : "Save project"}</span>
+            <span>
+              {saving ? "Saving project..." : "Save project"}
+            </span>
             {!saving && <ExternalLink size={15} />}
           </button>
         </div>

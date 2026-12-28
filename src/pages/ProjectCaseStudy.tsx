@@ -99,7 +99,35 @@ function ProjectCaseStudy() {
     );
   }
 
+  // Project data
   const technologies = project.technologies ?? [];
+
+  const features = (project.features ?? []).filter(
+    (item): item is string =>
+      typeof item === "string" && item.trim().length > 0
+  );
+
+  const process = (project.process ?? []).filter(
+    (item): item is string =>
+      typeof item === "string" && item.trim().length > 0
+  );
+
+  const gallery = (project.gallery ?? []).filter(
+    (item): item is string =>
+      typeof item === "string" && item.trim().length > 0
+  );
+
+  const role = project.role || "Developer";
+  const year =
+    project.year || new Date(project.createdAt).getFullYear();
+
+  const overview =
+    project.overview || project.content || project.description;
+
+  const hasDevelopmentShowcase =
+    project.developmentTitle ||
+    project.developmentDescription ||
+    project.developmentImageUrl;
 
   return (
     <main className="case-study-page">
@@ -137,14 +165,12 @@ function ProjectCaseStudy() {
           <div className="case-study-meta">
             <div>
               <span>ROLE</span>
-              <strong>Developer</strong>
+              <strong>{role}</strong>
             </div>
 
             <div>
               <span>YEAR</span>
-              <strong>
-                {new Date(project.createdAt).getFullYear()}
-              </strong>
+              <strong>{year}</strong>
             </div>
 
             <div>
@@ -180,36 +206,108 @@ function ProjectCaseStudy() {
         </section>
       )}
 
-      {/* PROJECT CONTENT */}
+      {/* EDITORIAL CONTENT */}
       <section className="case-study-content">
         {/* OVERVIEW */}
         <div className="case-study-section">
-          <span className="case-study-index">01 / OVERVIEW</span>
+          <span className="case-study-index">
+            01 / OVERVIEW
+          </span>
 
           <div>
             <h2>About the project</h2>
-            <p>
-              {project.content || project.description}
-            </p>
+            <p>{overview}</p>
           </div>
         </div>
 
-        {/* PROJECT CATEGORY */}
-        <div className="case-study-section">
-          <span className="case-study-index">02 / CATEGORY</span>
+        {/* CHALLENGE */}
+        {project.challenge && (
+          <div className="case-study-section">
+            <span className="case-study-index">
+              02 / THE CHALLENGE
+            </span>
 
-          <div>
-            <h2>Project type</h2>
-            <p>
-              This project is categorised as {project.category.toLowerCase()} development.
-            </p>
+            <div>
+              <h2>The challenge</h2>
+              <p>{project.challenge}</p>
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* SOLUTION */}
+        {project.solution && (
+          <div className="case-study-section">
+            <span className="case-study-index">
+              03 / THE SOLUTION
+            </span>
+
+            <div>
+              <h2>The solution</h2>
+              <p>{project.solution}</p>
+            </div>
+          </div>
+        )}
+
+        {/* FEATURES */}
+        {features.length > 0 && (
+          <section className="case-study-features">
+            <span className="case-study-index">
+              04 / KEY FEATURES
+            </span>
+
+            <h2>
+              What makes it work<span>.</span>
+            </h2>
+
+            <div className="case-study-feature-grid">
+              {features.map((feature, index) => (
+                <article
+                  className="case-study-feature"
+                  key={`${feature}-${index}`}
+                >
+                  <span>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <h3>{feature}</h3>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* DEVELOPMENT PROCESS */}
+        {process.length > 0 && (
+          <section className="case-study-process">
+            <span className="case-study-index">
+              05 / DEVELOPMENT PROCESS
+            </span>
+
+            <h2>
+              From concept to execution<span>.</span>
+            </h2>
+
+            <div className="case-study-process-list">
+              {process.map((step, index) => (
+                <article key={`${step}-${index}`}>
+                  <span>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <div>
+                    <h3>Phase {index + 1}</h3>
+                    <p>{step}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* TECHNOLOGY */}
         <section className="case-study-tech">
           <span className="case-study-index">
-            03 / TECHNOLOGY
+            06 / TECHNOLOGY
           </span>
 
           <h2>
@@ -226,11 +324,96 @@ function ProjectCaseStudy() {
         </section>
       </section>
 
+      {/* VISUAL GALLERY */}
+      {gallery.length > 0 && (
+        <section className="case-study-gallery">
+          <div className="case-study-gallery-heading">
+            <span className="case-study-index">
+              07 / VISUAL SHOWCASE
+            </span>
+
+            <h2>
+              A closer look<span>.</span>
+            </h2>
+
+            <p>
+              Explore selected screens and visual elements
+              from the {project.title} project.
+            </p>
+          </div>
+
+          <div className="case-study-gallery-list">
+            {gallery.map((imageUrl, index) => (
+              <article
+                className="case-study-gallery-item"
+                key={`${imageUrl}-${index}`}
+              >
+                <div className="case-study-gallery-image">
+                  <span className="case-study-gallery-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <img
+                    src={imageUrl}
+                    alt={`${project.title} gallery image ${index + 1}`}
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="case-study-gallery-caption">
+                  <h3>
+                    Project view {String(index + 1).padStart(2, "0")}
+                  </h3>
+
+                  <p>
+                    A visual element from the {project.title} project.
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* DEVELOPMENT SHOWCASE */}
+      {hasDevelopmentShowcase && (
+        <section className="case-study-development">
+          <div className="case-study-development-content">
+            <span className="case-study-index">
+              08 / BEHIND THE SCENES
+            </span>
+
+            <h2>
+              {project.developmentTitle || "Behind the development"}
+              <span>.</span>
+            </h2>
+
+            {project.developmentDescription && (
+              <p>{project.developmentDescription}</p>
+            )}
+          </div>
+
+          {project.developmentImageUrl && (
+            <div className="case-study-development-image">
+              <img
+                src={project.developmentImageUrl}
+                alt={`${project.title} development showcase`}
+                loading="lazy"
+              />
+
+              <span>
+                DEVELOPMENT / {project.title.toUpperCase()}
+              </span>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* PROJECT LINKS */}
       <section className="case-study-content">
         <div className="case-study-section">
           <span className="case-study-index">
-            04 / PROJECT LINKS
+            09 / PROJECT LINKS
           </span>
 
           <div>

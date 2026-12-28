@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -23,15 +24,38 @@ model Project {
   content       String?
   category      ProjectCategory @default(OTHER)
   technologies  String[]
+
+  // Project media
   imageUrl      String?
   imagePublicId String?
   liveUrl       String?
   githubUrl     String?
-  featured      Boolean         @default(false)
-  published     Boolean         @default(false)
-  sortOrder     Int             @default(0)
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
+
+  // Case study information
+  role      String?
+  year      Int?
+  overview  String?
+  challenge String?
+  solution  String?
+
+  // Structured case study content
+  features Json?
+  process  Json?
+  gallery  Json?
+
+  // Development showcase
+  developmentTitle          String?
+  developmentDescription    String?
+  developmentImageUrl       String?
+  developmentImagePublicId String?
+
+  // Publishing and organisation
+  featured  Boolean @default(false)
+  published Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([published])
   @@index([featured])

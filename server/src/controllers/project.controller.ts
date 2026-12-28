@@ -6,11 +6,13 @@ import {
 } from "../services/cloudinary.service.js";
 import { z } from "zod";
 
+
 const projectSchema = z.object({
   title: z.string().min(2),
   slug: z.string().min(2),
   description: z.string().min(10),
-  content: z.string().optional(),
+  content: z.string().optional().nullable(),
+
   category: z.enum([
     "FULLSTACK",
     "FRONTEND",
@@ -18,11 +20,34 @@ const projectSchema = z.object({
     "MOBILE",
     "OTHER",
   ]),
+
   technologies: z.array(z.string()).min(1),
+
+  // Project media
   imageUrl: z.string().url().optional().nullable(),
   imagePublicId: z.string().optional().nullable(),
   liveUrl: z.string().url().optional().nullable(),
   githubUrl: z.string().url().optional().nullable(),
+
+  // Case study information
+  role: z.string().optional().nullable(),
+  year: z.number().int().min(1900).max(2100).optional().nullable(),
+  overview: z.string().optional().nullable(),
+  challenge: z.string().optional().nullable(),
+  solution: z.string().optional().nullable(),
+
+  // Structured case study content
+  features: z.array(z.unknown()).optional().nullable(),
+  process: z.array(z.unknown()).optional().nullable(),
+  gallery: z.array(z.unknown()).optional().nullable(),
+
+  // Development showcase
+  developmentTitle: z.string().optional().nullable(),
+  developmentDescription: z.string().optional().nullable(),
+  developmentImageUrl: z.string().url().optional().nullable(),
+  developmentImagePublicId: z.string().optional().nullable(),
+
+  // Publishing and organization
   featured: z.boolean().optional(),
   published: z.boolean().optional(),
   sortOrder: z.number().int().optional(),

@@ -1,3 +1,4 @@
+
 import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
@@ -19,6 +20,19 @@ function createSlug(value: string) {
     .replace(/^-|-$/g, "");
 }
 
+function parseLines(value: string): string[] {
+  return value
+    .split("\n")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function formatLines(value: unknown[] | null | undefined): string {
+  return (value || [])
+    .map((item) => String(item))
+    .join("\n");
+}
+
 function EditProject() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -28,21 +42,46 @@ function EditProject() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
+  // Basic project information
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [content, setContent] = useState("");
-  const [category, setCategory] = useState("FULLSTACK");
+  const [category, setCategory] = useState<Project["category"]>("FULLSTACK");
   const [technologies, setTechnologies] = useState("");
+
+  // Project media
   const [liveUrl, setLiveUrl] = useState("");
   const [githubUrl, setGithubUrl] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [imagePublicId, setImagePublicId] = useState("");
+
+  // Case study information
+  const [role, setRole] = useState("");
+  const [year, setYear] = useState("");
+  const [overview, setOverview] = useState("");
+  const [challenge, setChallenge] = useState("");
+  const [solution, setSolution] = useState("");
+
+  // Structured case study content
+  const [features, setFeatures] = useState("");
+  const [process, setProcess] = useState("");
+  const [gallery, setGallery] = useState("");
+
+  // Development showcase
+  const [developmentTitle, setDevelopmentTitle] = useState("");
+  const [developmentDescription, setDevelopmentDescription] = useState("");
+  const [developmentImageUrl, setDevelopmentImageUrl] = useState("");
+  const [developmentImagePublicId, setDevelopmentImagePublicId] = useState("");
+
+  // Publishing
   const [featured, setFeatured] = useState(false);
   const [published, setPublished] = useState(false);
 
+  // Feedback
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  // Load existing project
   useEffect(() => {
     const fetchProject = async () => {
       try {
@@ -58,15 +97,49 @@ function EditProject() {
         }
 
         setProject(existingProject);
+
+        // Basic information
         setTitle(existingProject.title);
         setDescription(existingProject.description);
         setContent(existingProject.content || "");
         setCategory(existingProject.category);
         setTechnologies(existingProject.technologies.join(", "));
+
+        // Project media
         setLiveUrl(existingProject.liveUrl || "");
         setGithubUrl(existingProject.githubUrl || "");
         setImageUrl(existingProject.imageUrl || "");
         setImagePublicId(existingProject.imagePublicId || "");
+
+        // Case study information
+        setRole(existingProject.role || "");
+        setYear(
+          existingProject.year != null
+            ? String(existingProject.year)
+            : ""
+        );
+        setOverview(existingProject.overview || "");
+        setChallenge(existingProject.challenge || "");
+        setSolution(existingProject.solution || "");
+
+        // Structured content
+        setFeatures(formatLines(existingProject.features));
+        setProcess(formatLines(existingProject.process));
+        setGallery(formatLines(existingProject.gallery));
+
+        // Development showcase
+        setDevelopmentTitle(existingProject.developmentTitle || "");
+        setDevelopmentDescription(
+          existingProject.developmentDescription || ""
+        );
+        setDevelopmentImageUrl(
+          existingProject.developmentImageUrl || ""
+        );
+        setDevelopmentImagePublicId(
+          existingProject.developmentImagePublicId || ""
+        );
+
+        // Publishing
         setFeatured(existingProject.featured);
         setPublished(existingProject.published);
       } catch (err) {
@@ -81,6 +154,7 @@ function EditProject() {
     fetchProject();
   }, [id]);
 
+  // Upload project image
   const handleImageUpload = async (
     event: ChangeEvent<HTMLInputElement>
   ) => {
@@ -136,6 +210,7 @@ function EditProject() {
     }
   };
 
+  // Update project
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -156,16 +231,39 @@ function EditProject() {
       }
 
       await updateProject(id, {
+        // Basic information
         title,
         slug: createSlug(title),
         description,
-        content,
-        category: category as Project["category"],
+        content: content || null,
+        category,
         technologies: technologyList,
+
+        // Project media
         imageUrl: imageUrl || null,
         imagePublicId: imagePublicId || null,
         liveUrl: liveUrl || null,
         githubUrl: githubUrl || null,
+
+        // Case study information
+        role: role || null,
+        year: year ? Number(year) : null,
+        overview: overview || null,
+        challenge: challenge || null,
+        solution: solution || null,
+
+        // Structured content
+        features: parseLines(features),
+        process: parseLines(process),
+        gallery: parseLines(gallery),
+
+        // Development showcase
+        developmentTitle: developmentTitle || null,
+        developmentDescription: developmentDescription || null,
+        developmentImageUrl: developmentImageUrl || null,
+        developmentImagePublicId: developmentImagePublicId || null,
+
+        // Publishing
         featured,
         published,
       });
@@ -204,7 +302,7 @@ function EditProject() {
             Edit project<span>.</span>
           </h2>
 
-          <p>Update your project information and settings.</p>
+          <p>Update your project information and case study.</p>
         </div>
 
         <Link to="/admin/projects" className="admin-secondary-button">
@@ -217,6 +315,8 @@ function EditProject() {
       {success && <div className="admin-success">{success}</div>}
 
       <form onSubmit={handleSubmit} className="admin-project-form">
+
+        {/* PROJECT INFORMATION */}
         <div className="admin-form-panel">
           <div className="admin-form-panel-heading">
             <h3>Project information</h3>
@@ -266,7 +366,9 @@ function EditProject() {
             <select
               id="category"
               value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              onChange={(e) =>
+                setCategory(e.target.value as Project["category"])
+              }
             >
               <option value="FULLSTACK">Fullstack</option>
               <option value="FRONTEND">Frontend</option>
@@ -288,6 +390,166 @@ function EditProject() {
           </div>
         </div>
 
+        {/* CASE STUDY CONTENT */}
+        <div className="admin-form-panel">
+          <div className="admin-form-panel-heading">
+            <h3>Case study content</h3>
+            <p>Tell the story behind the project and your contribution.</p>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="role">Your role</label>
+            <input
+              id="role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              placeholder="e.g. Full-stack Developer"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="year">Project year</label>
+            <input
+              id="year"
+              type="number"
+              min="1900"
+              max="2100"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              placeholder="2026"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="overview">Project overview</label>
+            <textarea
+              id="overview"
+              value={overview}
+              onChange={(e) => setOverview(e.target.value)}
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="challenge">The challenge</label>
+            <textarea
+              id="challenge"
+              value={challenge}
+              onChange={(e) => setChallenge(e.target.value)}
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="solution">Your solution</label>
+            <textarea
+              id="solution"
+              value={solution}
+              onChange={(e) => setSolution(e.target.value)}
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="features">Key features</label>
+            <textarea
+              id="features"
+              value={features}
+              onChange={(e) => setFeatures(e.target.value)}
+              placeholder={"User authentication\nAdmin dashboard\nResponsive design"}
+              rows={5}
+            />
+            <small>Enter one feature per line.</small>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="process">Development process</label>
+            <textarea
+              id="process"
+              value={process}
+              onChange={(e) => setProcess(e.target.value)}
+              placeholder={
+                "Planning and research\nUI implementation\nBackend integration\nTesting and deployment"
+              }
+              rows={5}
+            />
+            <small>Enter one development stage per line.</small>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="gallery">Gallery image URLs</label>
+            <textarea
+              id="gallery"
+              value={gallery}
+              onChange={(e) => setGallery(e.target.value)}
+              placeholder={
+                "https://example.com/image-1.webp\nhttps://example.com/image-2.webp"
+              }
+              rows={4}
+            />
+            <small>Enter one image URL per line.</small>
+          </div>
+        </div>
+
+        {/* DEVELOPMENT SHOWCASE */}
+        <div className="admin-form-panel">
+          <div className="admin-form-panel-heading">
+            <h3>Development showcase</h3>
+            <p>Highlight a particular technical implementation.</p>
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentTitle">Section title</label>
+            <input
+              id="developmentTitle"
+              value={developmentTitle}
+              onChange={(e) => setDevelopmentTitle(e.target.value)}
+              placeholder="e.g. Building the experience"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentDescription">
+              Section description
+            </label>
+            <textarea
+              id="developmentDescription"
+              value={developmentDescription}
+              onChange={(e) =>
+                setDevelopmentDescription(e.target.value)
+              }
+              rows={5}
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentImageUrl">
+              Development image URL
+            </label>
+            <input
+              id="developmentImageUrl"
+              type="url"
+              value={developmentImageUrl}
+              onChange={(e) => setDevelopmentImageUrl(e.target.value)}
+              placeholder="https://example.com/development-image.webp"
+            />
+          </div>
+
+          <div className="admin-field">
+            <label htmlFor="developmentImagePublicId">
+              Cloudinary public ID
+            </label>
+            <input
+              id="developmentImagePublicId"
+              value={developmentImagePublicId}
+              onChange={(e) =>
+                setDevelopmentImagePublicId(e.target.value)
+              }
+            />
+          </div>
+        </div>
+
+        {/* PROJECT IMAGE */}
         <div className="admin-form-panel">
           <div className="admin-form-panel-heading">
             <h3>Project image</h3>
@@ -353,6 +615,7 @@ function EditProject() {
           </div>
         </div>
 
+        {/* PUBLISHING OPTIONS */}
         <div className="admin-form-panel">
           <div className="admin-form-panel-heading">
             <h3>Publishing options</h3>
@@ -386,6 +649,7 @@ function EditProject() {
           </label>
         </div>
 
+        {/* FORM ACTIONS */}
         <div className="admin-form-actions">
           <button
             type="button"
