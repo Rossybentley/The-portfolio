@@ -68,17 +68,20 @@ function Hero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, delay: 0.35 }}
           >
-            <div className="hero-photo-placeholder">
-              <div className="hero-monogram">
-                <span>EE</span>
-              </div>
+           <div className="hero-photo-placeholder">
+  <div className="hero-monogram hero-portrait">
+    <img
+      src="/images/emeka-portrait.jpg.jpeg"
+      alt="Emeka Egejuru — Web Designer and Developer"
+    />
+  </div>
 
-              <div className="photo-caption">
-                THE DEVELOPER BEHIND THE WORK
-              </div>
+  <div className="photo-caption">
+    THE DEVELOPER BEHIND THE WORK
+  </div>
 
-              <span className="hero-card-index">001</span>
-            </div>
+  <span className="hero-card-index">001</span>
+</div>
 
             <div className="hero-side-info">
               <p>WHAT I DO</p>

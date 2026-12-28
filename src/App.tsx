@@ -14,6 +14,7 @@ import Footer from "./components/Footer";
 import Background from "./components/Background";
 import ScrollProgress from "./components/ScrollProgress";
 import MediaLibrary from "./pages/MediaLibrary";
+import Expertise from "./components/Expertise";
 
 // Lazy-loaded admin components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -61,6 +62,7 @@ function PortfolioHome() {
       <main>
         <Hero />
         <About />
+        <Expertise />
         <Skills />
         <Projects />
         <Contact />

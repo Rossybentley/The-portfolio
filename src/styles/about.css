@@ -275,10 +275,11 @@
     margin-bottom: 45px;
   }
 
-  .about-title {
-    font-size: clamp(48px, 12vw, 65px);
+ .about-title {
+    font-size: clamp(42px, 10.5vw, 58px);
+    line-height: 1;
+    letter-spacing: -0.06em;
   }
-
   .about-main p {
     font-size: 13px;
   }
