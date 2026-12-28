@@ -102,6 +102,18 @@ function Contact() {
                 <span>RESPONSE TIME</span>
                 <p>Usually within 24 hours</p>
               </div>
+
+              <div className="contact-detail">
+              <span>EMAIL ADDRESS</span>
+
+              <a
+                href="mailto:hello@egejuruemeka.cv"
+                className="contact-email"
+              >
+                hello@egejuruemeka.cv
+                <ExternalLink size={15} />
+              </a>
+              </div>
             </div>
           </m.div>
 

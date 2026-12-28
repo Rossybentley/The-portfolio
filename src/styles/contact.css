@@ -452,3 +452,20 @@
     font-size: 7px;
   }
 }
+.contact-detail .contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: var(--font-display);
+  font-size: 16px;
+
+  color: var(--text);
+  text-decoration: none;
+
+  transition: opacity 0.3s ease;
+}
+
+.contact-detail .contact-email:hover {
+  opacity: 0.65;
+}
