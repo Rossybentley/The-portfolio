@@ -1501,3 +1501,48 @@
     text-align: left;
   }
 }
+/* MOBILE PROJECT MANAGEMENT ACTIONS */
+
+@media (max-width: 600px) {
+  .admin-project-table {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .admin-project-row {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 12px;
+    padding: 20px 16px;
+  }
+
+  .admin-project-name {
+    min-width: 0;
+  }
+
+  .admin-project-category,
+  .admin-project-featured {
+    display: none;
+  }
+
+  .admin-project-status {
+    justify-self: end;
+  }
+
+  .admin-project-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .admin-project-actions a,
+  .admin-project-actions button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
