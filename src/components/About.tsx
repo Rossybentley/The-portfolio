@@ -52,31 +52,31 @@ function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="about-lead">
-              I'm Emeka Egejuru, a web designer and developer
-              passionate about turning ideas into meaningful
-              digital experiences.
-            </p>
+                        <p className="about-lead">
+                I'm Emeka Egejuru, a developer who enjoys turning
+                ideas into purposeful digital experiences.
+              </p>
 
-            <p>
-              I work across design and development, creating
-              modern websites that combine thoughtful visual
-              experiences with functional, reliable technology.
-            </p>
+              <p>
+                My work sits at the intersection of design and
+                technology. I enjoy creating digital products
+                that look considered, feel intuitive and work
+                seamlessly across devices.
+              </p>
 
-            <p>
-              My approach goes beyond writing code. I take time
-              to understand the people, problems and goals behind
-              every project, so the final product serves a real
-              purpose.
-            </p>
+              <p>
+                Beyond the interface, I'm interested in how things
+                work behind the scenes — from application
+                architecture and APIs to databases and the systems
+                that power modern web applications.
+              </p>
 
-            <p>
-              From business websites to e-commerce platforms,
-              I enjoy building digital experiences that help
-              businesses establish their presence, reach their
-              audience and create better customer experiences.
-            </p>
+              <p>
+                Whether I'm building a business website, an
+                e-commerce platform or a full-stack application,
+                my focus remains the same: solving real problems
+                through thoughtful design and reliable engineering.
+              </p>
 
             <div className="about-signature">
               <span>EMEKA EGEJURU</span>
