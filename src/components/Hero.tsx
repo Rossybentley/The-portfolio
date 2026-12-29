@@ -19,11 +19,9 @@ function Hero() {
 
         <div className="hero-main">
           {/* Main Content */}
-          <m.div
+          <div
             className="hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15 }}
+           
           >
             <p className="hero-intro">
               Hello, I'm Emeka Egejuru.
@@ -59,7 +57,7 @@ function Hero() {
               <span className="availability-indicator" />
               Available for select projects
             </div>
-          </m.div>
+          </div>
 
           {/* Right Side */}
           <m.div
