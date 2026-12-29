@@ -8,6 +8,18 @@ import {
 } from "../services/project.service";
 import "../styles/projects.css";
 
+// Optimize Cloudinary images without changing stored database URLs.
+function getOptimizedImageUrl(url: string, width: number) {
+  if (!url.includes("res.cloudinary.com")) {
+    return url;
+  }
+
+  return url.replace(
+    "/image/upload/",
+    `/image/upload/f_auto,q_auto,w_${width},c_limit/`
+  );
+}
+
 function Projects() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
@@ -118,15 +130,23 @@ function Projects() {
                       aria-label={`View ${project.title} case study`}
                     >
                       {project.imageUrl && (
-                        <img
-                          src={project.imageUrl}
-                          alt={`${project.title} project preview`}
-                          loading={isFeatured ? "eager" : "lazy"}
-                          fetchPriority={isFeatured ? "high" : "auto"}
-                          decoding="async"
-                          width="1200"
-                          height="800"
-                        />
+                       
+<img
+  src={getOptimizedImageUrl(project.imageUrl, 900)}
+  srcSet={`
+    ${getOptimizedImageUrl(project.imageUrl, 480)} 480w,
+    ${getOptimizedImageUrl(project.imageUrl, 768)} 768w,
+    ${getOptimizedImageUrl(project.imageUrl, 1200)} 1200w
+  `}
+  sizes="(max-width: 768px) 100vw, 60vw"
+  alt={`${project.title} project preview`}
+  loading={isFeatured ? "eager" : "lazy"}
+  fetchPriority={isFeatured ? "high" : "auto"}
+  decoding="async"
+  width="1200"
+  height="800"
+/>
+
                       )}
 
                       <div className="project-preview-overlay">
@@ -148,7 +168,10 @@ function Projects() {
                         PROJECT / {String(index + 1).padStart(2, "0")}
                       </span>
 
-                      <span className="project-arrow" aria-hidden="true">
+                      <span
+                        className="project-arrow"
+                        aria-hidden="true"
+                      >
                         <ExternalLink size={19} />
                       </span>
                     </div>

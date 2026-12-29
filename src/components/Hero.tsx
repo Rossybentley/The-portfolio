@@ -70,10 +70,17 @@ function Hero() {
           >
            <div className="hero-photo-placeholder">
   <div className="hero-monogram hero-portrait">
-    <img
+   
+<img
   src="/images/emeka-portrait.jpg"
-  alt="Emeka Egejuru — Web Designer and Developer"
+  alt="Emeka Egejuru, Software Engineer"
+  width={982}
+  height={979}
+  loading="eager"
+  fetchPriority="high"
+  decoding="async"
 />
+
   </div>
 
   <div className="photo-caption">
