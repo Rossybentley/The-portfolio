@@ -288,18 +288,32 @@ function ProjectCaseStudy() {
             </h2>
 
             <div className="case-study-process-list">
-              {process.map((step, index) => (
-                <article key={`${step}-${index}`}>
-                  <span>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                {process.map((step, index) => {
+                  const separatorIndex = step.indexOf(" — ");
 
-                  <div>
-                    <h3>Phase {index + 1}</h3>
-                    <p>{step}</p>
-                  </div>
-                </article>
-              ))}
+                  const stepTitle =
+                    separatorIndex !== -1
+                      ? step.slice(0, separatorIndex).trim()
+                      : `Phase ${index + 1}`;
+
+                  const stepDescription =
+                    separatorIndex !== -1
+                      ? step.slice(separatorIndex + 3).trim()
+                      : step;
+
+                  return (
+                    <article key={`${step}-${index}`}>
+                      <span>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <div>
+                        <h3>{stepTitle}</h3>
+                        <p>{stepDescription}</p>
+                      </div>
+                    </article>
+                  );
+                })}
             </div>
           </section>
         )}
